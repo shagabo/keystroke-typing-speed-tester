@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEYSTROKE — Typing Speed Test</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <!-- LOGO -->
+        <a href="#" class="logo">
+            KEYSTROKE<span>_</span>
+        </a>
+
+        <!-- STATUS -->
+        <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="nav-links">
+            <a href="#" class="nav-link active">TEST</a>
+            <a href="#" class="nav-link">ABOUT</a>
+        </nav>
+
+    </header>
+
+    <!-- MAIN HERO SECTION -->
+    <main class="main-container">
+
+        <section class="hero">
+
+            <!-- SMALL LABEL -->
+            <div class="hero-label">
+                <span class="label-line"></span>
+                <span>YOUR PERFORMANCE LAB</span>
+                <span class="label-number">/ 001</span>
+            </div>
+
+            <!-- HERO HEADING -->
+            <h1 class="hero-title">
+                Find your <span class="title-accent">rhythm.</span>
+                <br>
+                Master your <span class="title-outline">precision.</span>
+            </h1>
+
+            <!-- DESCRIPTION -->
+            <p class="hero-description">
+                A minimal typing benchmark designed to measure
+                your speed, accuracy, and consistency.
+            </p>
+
+            <!-- HERO FOOTER DETAILS -->
+            <div class="hero-meta">
+                <div class="meta-item">
+                    <span class="meta-dot"></span>
+                    REAL-TIME ANALYSIS
+                </div>
+
+                <div class="meta-item">
+                    <span>MODE</span>
+                    <strong>STANDARD / 01</strong>
+                </div>
+
+                <div class="meta-item">
+                    <span>ENGINE</span>
+                    <strong>KEYSTROKE V1.0</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TYPING TEST CONSOLE -->
+        <section class="test-console" id="typing-test">
+
+            <!-- CONSOLE HEADER -->
+            <div class="console-header">
+                <div class="console-title">
+                    <span class="console-icon">⌘</span>
+                    <span>LIVE TYPING SESSION</span>
+                </div>
+
+                <div class="console-badge">
+                    <span class="status-dot"></span>
+                    READY
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span class="stat-label">WORDS PER MINUTE</span>
+                    <div class="stat-value" id="wpm">000</div>
+                    <span class="stat-unit">WPM</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">ACCURACY</span>
+                    <div class="stat-value" id="accuracy">100<span class="stat-small">.0</span></div>
+                    <span class="stat-unit">%</span>
+                </div>
+
+                <div class="stat-card timer-card">
+                    <span class="stat-label">TIME REMAINING</span>
+                    <div class="stat-value" id="timer">60</div>
+                    <span class="stat-unit">SEC</span>
+                </div>
+
+            </div>
+
+            <!-- TYPING AREA -->
+            <div class="typing-panel">
+
+                <div class="typing-panel-top">
+                    <span>TEXT INPUT / <span class="panel-highlight">01</span></span>
+                    <span>ENGLISH — US</span>
+                </div>
+
+                <div class="typing-text" id="text-display">
+                    The quick brown fox jumps over the lazy dog.
+                    Great things are done by a series of small things brought together.
+                </div>
+
+                <textarea
+                    id="typing-input"
+                    class="typing-input"
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    aria-label="Type the displayed passage here"
+                ></textarea>
+
+                <div class="typing-panel-bottom">
+                    <span id="word-progress">WORDS 00 / 00</span>
+                    <span>PRESS ANY KEY TO BEGIN</span>
+                </div>
+
+            </div>
+
+            <!-- PROGRESS BAR -->
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <!-- CONTROLS -->
+            <div class="test-controls">
+
+                <div class="time-options">
+                    <span class="control-label">DURATION</span>
+
+                    <button class="time-btn" data-time="15">15s</button>
+                    <button class="time-btn" data-time="30">30s</button>
+                    <button class="time-btn active" data-time="60">60s</button>
+                    <button class="time-btn" data-time="120">120s</button>
+                </div>
+
+                <button class="restart-btn" id="restart-btn">
+                    <span>↻</span> RESTART TEST
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- RESULTS SCREEN -->
+        <section class="results-panel" id="results-panel">
+
+            <div class="results-header">
+                <span class="results-tag">SESSION REPORT / 001</span>
+                <span class="results-status">TEST COMPLETE</span>
+            </div>
+
+            <h2 class="results-title">
+                Performance<br>
+                <span>decoded.</span>
+            </h2>
+
+            <div class="results-grid">
+
+                <div class="result-box result-primary">
+                    <span class="result-label">FINAL SPEED</span>
+                    <div class="result-number" id="final-wpm">000</div>
+                    <span class="result-unit">WORDS PER MINUTE</span>
+                </div>
+
+                <div class="result-box">
+                    <span class="result-label">ACCURACY</span>
+                    <div class="result-number" id="final-accuracy">100.0%</div>
+                    <span class="result-unit">PRECISION RATE</span>
+                </div>
+
+                <div class="result-box">
+                    <span class="result-label">CHARACTERS</span>
+                    <div class="result-number" id="final-characters">000</div>
+                    <span class="result-unit">TOTAL TYPED</span>
+                </div>
+
+                <div class="result-box">
+                    <span class="result-label">ERRORS</span>
+                    <div class="result-number error-number" id="final-errors">000</div>
+                    <span class="result-unit">INCORRECT CHARACTERS</span>
+                </div>
+
+            </div>
+
+            <button class="result-retry-btn" id="result-retry">
+                ↻ &nbsp; RUN ANOTHER TEST
+            </button>
+
+        </section>
+
+
+
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
